@@ -68,7 +68,7 @@ Tokenless 写入配置文件时会把权限限制为 `0600`。手动创建文件
 chmod 600 ~/.tokenless/config.json
 ```
 
-`stats` 子命令只修改 `stats_enabled`：
+`stats` 子命令只修改 `stats_enabled`。其他键按 JSON 值保留，不是逐字原文：数字会重新序列化，重复的键保留最后一个值：
 
 ```bash
 tokenless stats status
@@ -77,6 +77,8 @@ tokenless stats disable
 ```
 
 执行这些命令后，环境变量覆盖仍然优先。例如 `TOKENLESS_STATS_ENABLED=0 tokenless stats enable` 会把文件保存为 `true`，但带有该环境变量的进程仍会关闭统计。
+
+若 `config.json` 不是合法的 JSON 对象，`stats enable` / `stats disable` 不改动文件并以状态码 1 退出（`Failed to save config: ... is not a valid JSON object`）。请先修复文件；在此之前使用默认值，可用 `TOKENLESS_STATS_ENABLED=0` 在当前会话关闭统计。
 
 ## 可选 Git Diff 压缩
 

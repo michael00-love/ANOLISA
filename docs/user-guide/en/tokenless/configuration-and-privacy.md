@@ -68,7 +68,7 @@ When Tokenless writes the configuration, it restricts the mode to `0600`. Confir
 chmod 600 ~/.tokenless/config.json
 ```
 
-The `stats` subcommands change only `stats_enabled`:
+The `stats` subcommands change only `stats_enabled`. Other keys are kept as JSON values rather than verbatim text, so numbers are re-serialized and a duplicated key keeps its last value:
 
 ```bash
 tokenless stats status
@@ -77,6 +77,8 @@ tokenless stats disable
 ```
 
 An environment override still wins after these commands. For example, `TOKENLESS_STATS_ENABLED=0 tokenless stats enable` saves `true` to the file, but recording remains disabled for processes that keep the environment override.
+
+If `config.json` is not a valid JSON object, `stats enable` / `stats disable` leave it unchanged and exit with status 1 (`Failed to save config: ... is not a valid JSON object`). Fix the file first; until then the defaults apply, and `TOKENLESS_STATS_ENABLED=0` turns recording off for a session.
 
 ## Optional Git Diff compression
 
